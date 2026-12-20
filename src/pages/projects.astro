@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE, PROJECTS } from '../data/site';
+---
+
+<BaseLayout
+  title={`Projects — ${SITE.name}`}
+  description="Hardware prototypes, self-hosted Linux systems, and digital forensics investigations by Mohamed Aziz El Hamdani."
+>
+  <section class="page-header">
+    <div class="container">
+      <p class="page-kicker">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>01 // Specification Index</span>
+      </p>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-lead">
+        Embedded hardware builds, self-hosted Linux infrastructure, and digital forensics case work with architecture notes and source repositories.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-stack">
+        {PROJECTS.map((project) => (
+          <ProjectCard project={project} detailed />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, BLOG_CATEGORIES } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort((a, b) => {
+  const aTime = a.data.pubDate ? a.data.pubDate.getTime() : 0;
+  const bTime = b.data.pubDate ? b.data.pubDate.getTime() : 0;
+  return bTime - aTime;
+});
+
+const counts = BLOG_CATEGORIES.reduce<Record<string, number>>((acc, cat) => {
+  acc[cat] = posts.filter((p) => p.data.category === cat).length;
+  return acc;
+}, {});
+---
+
+<BaseLayout
+  title={`Blog — ${SITE.name}`}
+  description="Technical write-ups and case studies covering embedded systems, digital forensics, Linux systems, and CTF notes."
+>
+  <section class="page-header">
+    <div class="container">
+      <p class="page-kicker">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>02 // Field Notes &amp; Write-ups</span>
+      </p>
+      <h1 class="page-title">Blog</h1>
+      <p class="page-lead">
+        Structured case studies and technical documentation across embedded systems, digital forensics, self-hosted systems, and CTF investigations.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter write-ups by category">
+        <span class="filter-label">Filter:</span>
+        <button
+          type="button"
+          class="filter-btn is-active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All [{posts.length}]
+        </button>
+        {BLOG_CATEGORIES.map((category) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter={category}
+            aria-pressed="false"
+          >
+            {category} [{counts[category]}]
+          </button>
+        ))}
+      </div>
+
+      <div class="post-list" data-post-list>
+        {posts.map((post) => (
+          <a
+            class="post-row"
+            href={`/blog/${post.id}`}
+            data-category={post.data.category}
+          >
+            <div class="post-row-meta">
+              <span class="tag tag-accent">{post.data.category}</span>
+              <span>
+                {post.data.pubDate
+                  ? post.data.pubDate.toISOString().slice(0, 10)
+                  : post.data.docId ?? post.data.status}
+              </span>
+            </div>
+            <div>
+              <span class="post-row-title">{post.data.title}</span>
+              <p class="post-row-desc">{post.data.description}</p>
+            </div>
+            <span class="post-row-arrow">Read &rarr;</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="empty-state" data-empty-state hidden>
+        No published write-ups in this category yet.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+      const rows = Array.from(document.querySelectorAll('[data-post-list] [data-category]'));
+      const empty = document.querySelector('[data-empty-state]');
+      const list = document.querySelector('[data-post-list]');
+      if (!buttons.length || !list || !empty) return;
+
+      const applyFilter = (selected, syncUrl) => {
+        let visible = 0;
+        rows.forEach((row) => {
+          const match = selected === 'all' || row.getAttribute('data-category') === selected;
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+
+        list.hidden = visible === 0;
+        empty.hidden = visible > 0;
+
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === selected;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        if (syncUrl) {
+          const url = new URL(window.location.href);
+          if (selected === 'all') {
+            url.searchParams.delete('category');
+          } else {
+            url.searchParams.set('category', selected);
+          }
+          window.history.replaceState({}, '', url);
+        }
+      };
+
+      const valid = new Set(buttons.map((b) => b.getAttribute('data-filter')));
+      const initial = new URLSearchParams(window.location.search).get('category');
+      if (initial && valid.has(initial)) {
+        applyFilter(initial, false);
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.getAttribute('data-filter') || 'all', true);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

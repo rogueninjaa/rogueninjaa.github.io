@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} — ${SITE.name}`}
+  description={post.data.description}
+>
+  <section class="section">
+    <div class="container">
+      <div class="article-layout">
+        <article>
+          <header class="article-header">
+            <div class="article-header-top">
+              <div class="meta-strip">
+                {post.data.docId && (
+                  <span class="meta-item">
+                    <span class="meta-key">DOC</span>
+                    <span class="meta-val">{post.data.docId}</span>
+                  </span>
+                )}
+                <span class="meta-item">
+                  <span class="meta-key">TYPE</span>
+                  <span class="meta-val">{post.data.status}</span>
+                </span>
+                {post.data.pubDate && (
+                  <span class="meta-item">
+                    <span class="meta-key">DATE</span>
+                    <span class="meta-val">
+                      {post.data.pubDate.toISOString().slice(0, 10)}
+                    </span>
+                  </span>
+                )}
+              </div>
+              <span class="tag tag-accent">{post.data.category}</span>
+            </div>
+
+            <div class="article-header-body">
+              <h1 class="article-title">{post.data.title}</h1>
+              <p class="article-desc">{post.data.description}</p>
+            </div>
+
+            <div class="article-header-foot">
+              <ul class="tag-list" aria-label="Article tags">
+                {post.data.tags.map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
+              {post.data.repo && (
+                <a
+                  class="repo-link"
+                  href={post.data.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repository &rarr;
+                </a>
+              )}
+            </div>
+          </header>
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          <nav class="article-nav" aria-label="Article navigation">
+            <a href="/blog">&larr; Back to all write-ups</a>
+            {post.data.repo && (
+              <a
+                href={post.data.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View source repository &rarr;
+              </a>
+            )}
+          </nav>
+        </article>
+
+        <TableOfContents headings={headings} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

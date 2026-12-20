@@ -1,0 +1,155 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE, PROJECTS, ACTIVITIES } from '../data/site';
+
+const posts = (await getCollection('blog')).sort((a, b) => {
+  const aTime = a.data.pubDate ? a.data.pubDate.getTime() : 0;
+  const bTime = b.data.pubDate ? b.data.pubDate.getTime() : 0;
+  return bTime - aTime;
+});
+
+const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
+---
+
+<BaseLayout title={SITE.title} description={SITE.headline}>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-frame">
+        <div class="hero-main">
+          <p class="hero-id">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{SITE.handle} &mdash; {SITE.location}</span>
+          </p>
+          <h1 class="hero-name">{SITE.name}</h1>
+          <p class="hero-headline">{SITE.headline}</p>
+          <p class="hero-bio">{SITE.bio}</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/projects">View Projects</a>
+            <a class="btn" href="/blog">Read Write-ups</a>
+            <a
+              class="btn"
+              href={SITE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            {hasCv && (
+              <a class="btn" href={SITE.cvPath} download>
+                CV (PDF)
+              </a>
+            )}
+          </div>
+        </div>
+
+        <aside class="hero-spec" aria-label="Quick reference">
+          <div class="spec-row">
+            <span class="spec-key">Handle</span>
+            <span class="spec-val">{SITE.handle}</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Institution</span>
+            <span class="spec-val">Faculty of Sciences of Tunis</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Focus</span>
+            <span class="spec-val">Embedded Systems / Digital Forensics</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Contact</span>
+            <span class="spec-val">
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">01</span>
+          <h2 class="section-title">Selected Projects</h2>
+        </div>
+        <a class="section-more" href="/projects">All specifications &rarr;</a>
+      </div>
+
+      <div class="projects-grid">
+        {PROJECTS.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">02</span>
+          <h2 class="section-title">Cybersecurity &amp; Lab Activity</h2>
+        </div>
+        <a class="section-more" href="/about">Background &amp; skills &rarr;</a>
+      </div>
+
+      <div class="activity-grid">
+        {ACTIVITIES.map((activity) => (
+          <article class="activity-item">
+            <div class="activity-top">
+              <h3 class="activity-org">{activity.org}</h3>
+              {activity.period && (
+                <span class="activity-period">{activity.period}</span>
+              )}
+            </div>
+            <p class="activity-role">{activity.role}</p>
+            <p class="activity-desc">{activity.summary}</p>
+            <ul class="tag-list" aria-label="Highlights">
+              {activity.highlights.map((item) => (
+                <li class="tag">{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">03</span>
+          <h2 class="section-title">Latest Write-ups</h2>
+        </div>
+        <a class="section-more" href="/blog">All write-ups &rarr;</a>
+      </div>
+
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-row" href={`/blog/${post.id}`}>
+            <div class="post-row-meta">
+              <span class="tag tag-accent">{post.data.category}</span>
+              <span>
+                {post.data.pubDate
+                  ? post.data.pubDate.toISOString().slice(0, 10)
+                  : post.data.docId ?? post.data.status}
+              </span>
+            </div>
+            <div>
+              <span class="post-row-title">{post.data.title}</span>
+              <p class="post-row-desc">{post.data.description}</p>
+            </div>
+            <span class="post-row-arrow">Read &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

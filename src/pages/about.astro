@@ -1,0 +1,147 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, EDUCATION, SKILLS, ACTIVITIES } from '../data/site';
+
+const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description={`Background, education, skills matrix, and contact information for ${SITE.name}.`}
+>
+  <section class="page-header">
+    <div class="container">
+      <p class="page-kicker">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>03 // Profile &amp; Reference Sheet</span>
+      </p>
+      <h1 class="page-title">{SITE.name}</h1>
+      <p class="page-lead">{SITE.bio}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">01</span>
+          <h2 class="section-title">Education &amp; Credentials</h2>
+        </div>
+      </div>
+
+      <div class="edu-list">
+        {EDUCATION.map((item) => (
+          <div class="edu-row">
+            <div class="edu-period">{item.period ?? 'CREDENTIAL'}</div>
+            <div>
+              <h3 class="edu-inst">{item.institution}</h3>
+              <p class="edu-cred">{item.credential}</p>
+              {item.detail && <p class="edu-detail">{item.detail}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">02</span>
+          <h2 class="section-title">Skills Matrix</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        {SKILLS.map((skill) => (
+          <div class="skill-cell">
+            <h3 class="skill-group-title">{skill.group}</h3>
+            <ul class="tag-list" aria-label={skill.group}>
+              {skill.items.map((item) => (
+                <li class="tag">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">03</span>
+          <h2 class="section-title">Cybersecurity &amp; Community</h2>
+        </div>
+      </div>
+
+      <div class="activity-grid">
+        {ACTIVITIES.map((activity) => (
+          <article class="activity-item">
+            <div class="activity-top">
+              <h3 class="activity-org">{activity.org}</h3>
+              {activity.period && (
+                <span class="activity-period">{activity.period}</span>
+              )}
+            </div>
+            <p class="activity-role">{activity.role}</p>
+            <p class="activity-desc">{activity.summary}</p>
+            <ul class="tag-list">
+              {activity.highlights.map((item) => (
+                <li class="tag">{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-index">04</span>
+          <h2 class="section-title">Contact</h2>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <th scope="row">Location</th>
+            <td>{SITE.location}</td>
+          </tr>
+          <tr>
+            <th scope="row">Email</th>
+            <td>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">GitHub</th>
+            <td>
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+                {SITE.github}
+              </a>
+            </td>
+          </tr>
+          {hasCv && (
+            <tr>
+              <th scope="row">Curriculum Vitae</th>
+              <td>
+                <a href={SITE.cvPath} download>
+                  Download PDF ({SITE.cvPath})
+                </a>
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

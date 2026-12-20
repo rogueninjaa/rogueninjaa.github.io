@@ -1,0 +1,53 @@
+---
+import type { Project } from '../data/site';
+
+interface Props {
+  project: Project;
+  detailed?: boolean;
+}
+
+const { project, detailed = false } = Astro.props;
+const repoLabel = project.repo.replace('https://github.com/', '');
+const repoShort = repoLabel.split('/')[1] ?? repoLabel;
+---
+
+<article class="project-card" id={project.id.toLowerCase()}>
+  <div class="project-card-head">
+    <span class="project-id">{project.id}</span>
+    <span class="project-cat">{project.category}</span>
+  </div>
+
+  <div class="project-card-body">
+    <h3 class="project-title">{project.title}</h3>
+    <p class="project-summary">{project.summary}</p>
+
+    {detailed && project.details.length > 0 && (
+      <ul class="project-details">
+        {project.details.map((detail) => (
+          <li>{detail}</li>
+        ))}
+      </ul>
+    )}
+
+    <ul class="tag-list" aria-label="Technology stack">
+      {project.stack.map((tech) => (
+        <li class="tag">{tech}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="project-card-foot">
+    <span class="meta-item">
+      <span class="meta-key">REPO</span>
+      <span class="meta-val">{detailed ? repoLabel : repoShort}</span>
+    </span>
+    <a
+      class="repo-link"
+      href={project.repo}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Source &rarr;
+    </a>
+  </div>
+</article>

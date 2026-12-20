@@ -1,0 +1,208 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.headline,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: 'Index', match: (p: string) => p === '/' },
+  {
+    href: '/projects',
+    label: 'Projects',
+    match: (p: string) => p === '/projects' || p.startsWith('/projects/'),
+  },
+  {
+    href: '/blog',
+    label: 'Blog',
+    match: (p: string) => p === '/blog' || p.startsWith('/blog/'),
+  },
+  {
+    href: '/about',
+    label: 'About',
+    match: (p: string) => p === '/about' || p.startsWith('/about/'),
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0E1012" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>{SITE.shortMark}</span>
+          <span class="brand-extra brand-sep">//</span>
+          <span class="brand-extra">DOC</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          {navItems.map((item) => (
+            <a
+              class:list={['nav-link', item.match(pathname) && 'is-active']}
+              href={item.href}
+              aria-current={item.match(pathname) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>{SITE.name} &mdash; {SITE.location}</span>
+        <div class="footer-links">
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={`mailto:${SITE.email}`}>Email</a>
+          <a href="/projects">Projects</a>
+          <a href="/blog">Write-ups</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        // Mobile navigation toggle
+        const toggle = document.querySelector('[data-nav-toggle]');
+        const nav = document.getElementById('site-nav');
+
+        if (toggle && nav) {
+          const setOpen = (open) => {
+            nav.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? 'Close' : 'Menu';
+          };
+
+          toggle.addEventListener('click', () => {
+            setOpen(!nav.classList.contains('is-open'));
+          });
+
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+              setOpen(false);
+              toggle.focus();
+            }
+          });
+        }
+
+        // Enhance code blocks with datasheet header bar and copy button
+        const langLabels = {
+          text: 'HEADERS / TEXT',
+          plaintext: 'TEXT',
+          bash: 'SHELL / BASH',
+          sh: 'SHELL',
+          shell: 'SHELL',
+          python: 'PYTHON',
+          cpp: 'C++',
+          c: 'C',
+          json: 'JSON',
+          yaml: 'YAML',
+        };
+
+        document.querySelectorAll('.prose pre').forEach((pre) => {
+          if (pre.parentElement && pre.parentElement.classList.contains('code-frame')) {
+            return;
+          }
+
+          const rawLang = (
+            pre.getAttribute('data-language') ||
+            (pre.querySelector('code')?.className.match(/language-([\w-]+)/)?.[1] ?? '')
+          ).toLowerCase();
+
+          const label = langLabels[rawLang] || (rawLang ? rawLang.toUpperCase() : 'OUTPUT');
+
+          const frame = document.createElement('div');
+          frame.className = 'code-frame';
+
+          const bar = document.createElement('div');
+          bar.className = 'code-bar';
+
+          const labelEl = document.createElement('span');
+          labelEl.textContent = label;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-btn';
+          btn.textContent = 'Copy';
+          btn.setAttribute('aria-label', `Copy ${label} block to clipboard`);
+
+          btn.addEventListener('click', async () => {
+            const text = pre.innerText.replace(/\n$/, '');
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                document.body.removeChild(area);
+              }
+              btn.textContent = 'Copied';
+              btn.classList.add('is-copied');
+              window.setTimeout(() => {
+                btn.textContent = 'Copy';
+                btn.classList.remove('is-copied');
+              }, 1600);
+            } catch {
+              btn.textContent = 'Failed';
+              window.setTimeout(() => {
+                btn.textContent = 'Copy';
+              }, 1600);
+            }
+          });
+
+          bar.append(labelEl, btn);
+          pre.parentNode.insertBefore(frame, pre);
+          frame.append(bar, pre);
+        });
+      })();
+    </script>
+  </body>
+</html>
