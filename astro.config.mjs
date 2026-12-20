@@ -1,10 +1,11 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  output: 'static',
+  site: "https://rogueninjaa.github.io",
+  output: "static",
   markdown: {
     shikiConfig: {
-      theme: 'github-dark-default',
+      theme: "github-dark-default",
       wrap: false,
     },
   },
