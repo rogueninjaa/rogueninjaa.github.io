@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { SITE, PROJECTS } from '../data/site';
+import { SITE, PROJECT_GROUPS, PROJECTS } from '../data/site';
 ---
 
 <BaseLayout
@@ -10,24 +10,37 @@ import { SITE, PROJECTS } from '../data/site';
 >
   <section class="page-header">
     <div class="container">
-      <p class="page-kicker">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>01 // Specification Index</span>
-      </p>
       <h1 class="page-title">Projects</h1>
-      <p class="page-lead">
-        Embedded hardware builds, self-hosted Linux infrastructure, and digital forensics case work with architecture notes and source repositories.
-      </p>
+      <nav class="anchor-bar" aria-label="Project categories">
+        {PROJECT_GROUPS.map((group) => (
+          <a class="anchor-link" href={`#${group.id}`}>
+            <span class="anchor-index">{group.index}</span>
+            <span>{group.title}</span>
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="projects-stack">
-        {PROJECTS.map((project) => (
-          <ProjectCard project={project} detailed />
-        ))}
-      </div>
-    </div>
-  </section>
+  {PROJECT_GROUPS.map((group) => {
+    const items = PROJECTS.filter((p) => p.filterKey === group.filterKey);
+    return (
+      <section class="section" id={group.id}>
+        <div class="container">
+          <div class="section-head">
+            <div class="section-label">
+              <span class="section-index">{group.index}</span>
+              <h2 class="section-title">{group.title}</h2>
+            </div>
+          </div>
+
+          <div class="projects-stack">
+            {items.map((project) => (
+              <ProjectCard project={project} detailed />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
 </BaseLayout>

@@ -12,6 +12,7 @@ const posts = (await getCollection('blog')).sort((a, b) => {
   return bTime - aTime;
 });
 
+const featuredProjects = PROJECTS.filter((p) => p.featured !== false);
 const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
 ---
 
@@ -20,12 +21,7 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
     <div class="container">
       <div class="hero-frame">
         <div class="hero-main">
-          <p class="hero-id">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>{SITE.handle} &mdash; {SITE.location}</span>
-          </p>
           <h1 class="hero-name">{SITE.name}</h1>
-          <p class="hero-headline">{SITE.headline}</p>
           <p class="hero-bio">{SITE.bio}</p>
 
           <div class="btn-row">
@@ -50,15 +46,15 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
         <aside class="hero-spec" aria-label="Quick reference">
           <div class="spec-row">
             <span class="spec-key">Handle</span>
-            <span class="spec-val">{SITE.handle}</span>
+            <span class="spec-val">{SITE.handle} ({SITE.altHandle})</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">Institution</span>
             <span class="spec-val">Faculty of Sciences of Tunis</span>
           </div>
           <div class="spec-row">
-            <span class="spec-key">Focus</span>
-            <span class="spec-val">Embedded Systems / Digital Forensics</span>
+            <span class="spec-key">Location</span>
+            <span class="spec-val">{SITE.location}</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">Contact</span>
@@ -78,11 +74,11 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
           <span class="section-index">01</span>
           <h2 class="section-title">Selected Projects</h2>
         </div>
-        <a class="section-more" href="/projects">All specifications &rarr;</a>
+        <a class="section-more" href="/projects">All {PROJECTS.length} projects &amp; specs &rarr;</a>
       </div>
 
       <div class="projects-grid">
-        {PROJECTS.map((project) => (
+        {featuredProjects.map((project) => (
           <ProjectCard project={project} />
         ))}
       </div>
@@ -109,7 +105,7 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
               )}
             </div>
             <p class="activity-role">{activity.role}</p>
-            <p class="activity-desc">{activity.summary}</p>
+            {activity.summary && <p class="activity-desc">{activity.summary}</p>}
             <ul class="tag-list" aria-label="Highlights">
               {activity.highlights.map((item) => (
                 <li class="tag">{item}</li>

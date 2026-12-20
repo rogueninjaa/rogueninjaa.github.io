@@ -1,7 +1,7 @@
 /* ==========================================================================
    Technical Datasheet / Industrial Minimalism
    Palette: matte charcoal (#0E1012), surface (#14171A), hairline (#262B31),
-            primary text (#E6E8EB), muted (#8B949E), oscilloscope amber (#FFB000)
+            primary text (#E6E8EB), muted (#9BA3AD), oscilloscope amber (#FFB000)
    ========================================================================== */
 
 :root {
@@ -11,7 +11,7 @@
   --border: #262B31;
   --border-strong: #343B44;
   --text: #E6E8EB;
-  --muted: #8B949E;
+  --muted: #9BA3AD;
   --accent: #FFB000;
   --accent-tint: rgba(255, 176, 0, 0.08);
   --accent-border: rgba(255, 176, 0, 0.45);
@@ -191,11 +191,6 @@ main {
   flex-shrink: 0;
 }
 
-.brand-sep {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -274,10 +269,6 @@ main {
 
   .nav-link {
     padding: 0.55rem 0.7rem;
-  }
-
-  .brand-extra {
-    display: none;
   }
 }
 
@@ -378,23 +369,43 @@ main {
   border-bottom: 1px solid var(--border);
 }
 
-.page-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 .page-title {
   font-size: clamp(1.5rem, 3.2vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
+}
+
+.page-title + .page-lead {
+  margin-top: 0.75rem;
+}
+
+.anchor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.anchor-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.15rem;
+}
+
+.anchor-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.anchor-index {
+  color: var(--accent);
 }
 
 .page-lead {
@@ -418,12 +429,6 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-}
-
-.meta-key {
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .meta-val {
@@ -525,39 +530,11 @@ main {
   border-right: 1px solid var(--border);
 }
 
-.hero-id {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  background-color: var(--accent);
-  display: inline-block;
-  flex-shrink: 0;
-}
-
 .hero-name {
   font-size: clamp(1.65rem, 3.6vw, 2.5rem);
   font-weight: 600;
   line-height: 1.15;
   margin-bottom: 0.85rem;
-}
-
-.hero-headline {
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  color: var(--text);
-  margin-bottom: 1rem;
-  line-height: 1.5;
 }
 
 .hero-bio {
@@ -708,10 +685,48 @@ main {
   line-height: 1.6;
 }
 
+.project-notes {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.project-notes-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.project-notes-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.project-notes-toggle::before {
+  content: '+';
+  color: var(--accent);
+  font-weight: 600;
+  width: 0.75rem;
+  display: inline-block;
+}
+
+.project-notes[open] .project-notes-toggle::before {
+  content: '−';
+}
+
+.project-notes-toggle:hover {
+  color: var(--text);
+}
+
 .project-details {
   margin: 0;
-  padding: 0.85rem 0 0 0;
-  border-top: 1px solid var(--border);
+  padding: 0.75rem 0 0 0;
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -837,15 +852,6 @@ main {
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 1.5rem;
-}
-
-.filter-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-right: 0.35rem;
 }
 
 .filter-btn {

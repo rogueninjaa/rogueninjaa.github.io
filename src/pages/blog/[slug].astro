@@ -28,21 +28,12 @@ const { Content, headings } = await render(post);
             <div class="article-header-top">
               <div class="meta-strip">
                 {post.data.docId && (
-                  <span class="meta-item">
-                    <span class="meta-key">DOC</span>
-                    <span class="meta-val">{post.data.docId}</span>
-                  </span>
+                  <span class="meta-item meta-val">{post.data.docId}</span>
                 )}
-                <span class="meta-item">
-                  <span class="meta-key">TYPE</span>
-                  <span class="meta-val">{post.data.status}</span>
-                </span>
+                <span class="meta-item">{post.data.status}</span>
                 {post.data.pubDate && (
                   <span class="meta-item">
-                    <span class="meta-key">DATE</span>
-                    <span class="meta-val">
-                      {post.data.pubDate.toISOString().slice(0, 10)}
-                    </span>
+                    {post.data.pubDate.toISOString().slice(0, 10)}
                   </span>
                 )}
               </div>

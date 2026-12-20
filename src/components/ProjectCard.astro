@@ -7,14 +7,18 @@ interface Props {
 }
 
 const { project, detailed = false } = Astro.props;
-const repoLabel = project.repo.replace('https://github.com/', '');
-const repoShort = repoLabel.split('/')[1] ?? repoLabel;
+const repoLabel = project.repo
+  ? project.repo.replace('https://github.com/', '')
+  : null;
+const repoShort = repoLabel ? (repoLabel.split('/')[1] ?? repoLabel) : null;
 ---
 
 <article class="project-card" id={project.id.toLowerCase()}>
   <div class="project-card-head">
     <span class="project-id">{project.id}</span>
-    <span class="project-cat">{project.category}</span>
+    <span class="project-cat">
+      {detailed && project.status ? `${project.category} // ${project.status}` : project.category}
+    </span>
   </div>
 
   <div class="project-card-body">
@@ -22,11 +26,14 @@ const repoShort = repoLabel.split('/')[1] ?? repoLabel;
     <p class="project-summary">{project.summary}</p>
 
     {detailed && project.details.length > 0 && (
-      <ul class="project-details">
-        {project.details.map((detail) => (
-          <li>{detail}</li>
-        ))}
-      </ul>
+      <details class="project-notes">
+        <summary class="project-notes-toggle">Technical notes</summary>
+        <ul class="project-details">
+          {project.details.map((detail) => (
+            <li>{detail}</li>
+          ))}
+        </ul>
+      </details>
     )}
 
     <ul class="tag-list" aria-label="Technology stack">
@@ -37,17 +44,20 @@ const repoShort = repoLabel.split('/')[1] ?? repoLabel;
   </div>
 
   <div class="project-card-foot">
-    <span class="meta-item">
-      <span class="meta-key">REPO</span>
-      <span class="meta-val">{detailed ? repoLabel : repoShort}</span>
-    </span>
-    <a
-      class="repo-link"
-      href={project.repo}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Source &rarr;
-    </a>
+    {project.repo && repoLabel && repoShort ? (
+      <>
+        <span class="meta-item meta-val">{detailed ? repoLabel : repoShort}</span>
+        <a
+          class="repo-link"
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source &rarr;
+        </a>
+      </>
+    ) : (
+      <span class="meta-item">Local only (no public repo)</span>
+    )}
   </div>
 </article>

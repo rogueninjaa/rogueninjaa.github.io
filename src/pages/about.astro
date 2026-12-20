@@ -2,7 +2,12 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, EDUCATION, SKILLS, ACTIVITIES } from '../data/site';
+import {
+  SITE,
+  EDUCATION,
+  SKILLS,
+  ACTIVITIES,
+} from '../data/site';
 
 const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
 ---
@@ -13,10 +18,6 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
 >
   <section class="page-header">
     <div class="container">
-      <p class="page-kicker">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>03 // Profile &amp; Reference Sheet</span>
-      </p>
       <h1 class="page-title">{SITE.name}</h1>
       <p class="page-lead">{SITE.bio}</p>
     </div>
@@ -34,7 +35,7 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
       <div class="edu-list">
         {EDUCATION.map((item) => (
           <div class="edu-row">
-            <div class="edu-period">{item.period ?? 'CREDENTIAL'}</div>
+            <div class="edu-period">{item.period ?? '—'}</div>
             <div>
               <h3 class="edu-inst">{item.institution}</h3>
               <p class="edu-cred">{item.credential}</p>
@@ -89,7 +90,7 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
               )}
             </div>
             <p class="activity-role">{activity.role}</p>
-            <p class="activity-desc">{activity.summary}</p>
+            {activity.summary && <p class="activity-desc">{activity.summary}</p>}
             <ul class="tag-list">
               {activity.highlights.map((item) => (
                 <li class="tag">{item}</li>
@@ -113,13 +114,23 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
       <table class="data-table">
         <tbody>
           <tr>
+            <th scope="row">Handles</th>
+            <td>{SITE.handle} / {SITE.altHandle}</td>
+          </tr>
+          <tr>
             <th scope="row">Location</th>
             <td>{SITE.location}</td>
           </tr>
           <tr>
-            <th scope="row">Email</th>
+            <th scope="row">Institutional Email</th>
             <td>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Personal Email</th>
+            <td>
+              <a href={`mailto:${SITE.personalEmail}`}>{SITE.personalEmail}</a>
             </td>
           </tr>
           <tr>

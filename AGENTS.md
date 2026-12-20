@@ -15,7 +15,7 @@
   - Surface / Cards: `#14171A`
   - Borders / Grid lines: `1px solid #262B31`
   - Primary text: `#E6E8EB`
-  - Muted text: `#8B949E`
+  - Muted text: `#9BA3AD`
   - Single accent color: `#FFB000` (oscilloscope amber) for active states, links, and status indicators.
 - **Geometry:** Sharp corners (`0px` to `2px` border-radius max). Use visible `1px` borders, subtle grid/table dividers, and monospace metadata tags.
 - **Typography:**
@@ -32,3 +32,6 @@
 - Do not invent projects, fake dates, placeholder testimonials, or lore. Use only the facts in `content.md`.
 - Keep HTML semantic, accessible, and fast (target 100 Lighthouse performance).
 - Before making major architectural changes, state the plan briefly and keep file structure flat and easy to maintain.
+- Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
+- Never invent testimonials, logos, user counts, or stats.
+- After making changes (and verifying the build passes), commit the changes to git and remind the user to push them.
