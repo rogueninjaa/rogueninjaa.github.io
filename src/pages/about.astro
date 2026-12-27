@@ -1,4 +1,5 @@
 ---
+import EmailAddress from '../components/EmailAddress.astro';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -124,13 +125,13 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
           <tr>
             <th scope="row">Institutional Email</th>
             <td>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <EmailAddress address={SITE.email} />
             </td>
           </tr>
           <tr>
             <th scope="row">Personal Email</th>
             <td>
-              <a href={`mailto:${SITE.personalEmail}`}>{SITE.personalEmail}</a>
+              <EmailAddress address={SITE.personalEmail} />
             </td>
           </tr>
           <tr>

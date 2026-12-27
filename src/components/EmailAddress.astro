@@ -1,0 +1,61 @@
+---
+interface Props {
+  address: string;
+}
+
+const { address } = Astro.props;
+---
+
+<span class="email-address">
+  <span class="email-text">{address}</span>
+  <button type="button" class="email-copy" aria-label={`Copy email address ${address}`} hidden>Copy</button>
+  <span role="status"></span>
+</span>
+
+<script>
+  if (navigator.clipboard?.writeText) {
+    document.querySelectorAll('.email-address').forEach((container) => {
+      const address = container.querySelector('.email-text')!;
+      const button = container.querySelector('button')!;
+      const status = container.querySelector('[role="status"]')!;
+      button.hidden = false;
+      let reset: number;
+
+      button.addEventListener('click', async () => {
+        window.clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(address.textContent!);
+          status.textContent = 'Copied';
+        } catch {
+          window.getSelection()?.selectAllChildren(address);
+          status.textContent = 'Copy manually';
+        }
+        reset = window.setTimeout(() => { status.textContent = ''; }, 3000);
+      });
+    });
+  }
+</script>
+
+<style>
+  .email-address {
+    overflow-wrap: anywhere;
+  }
+
+  .email-text {
+    user-select: all;
+  }
+
+  .email-copy {
+    margin-left: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .email-copy:hover {
+    text-decoration: underline;
+  }
+</style>

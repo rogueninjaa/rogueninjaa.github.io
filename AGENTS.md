@@ -34,4 +34,5 @@
 - Before making major architectural changes, state the plan briefly and keep file structure flat and easy to maintain.
 - Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
 - Never invent testimonials, logos, user counts, or stats.
-- After making changes (and verifying the build passes), commit the changes to git and remind the user to push them.
+- After making changes (and verifying the build passes), commit the changes to git locally.
+- Before every GitHub push, always start or refresh a local preview of the latest changes and share the URL so the user can audit it. Wait for the user to request the push after receiving the preview.

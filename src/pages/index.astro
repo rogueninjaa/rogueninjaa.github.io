@@ -1,4 +1,5 @@
 ---
+import EmailAddress from '../components/EmailAddress.astro';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
@@ -59,7 +60,7 @@ const hasCv = existsSync(resolve(process.cwd(), 'public/cv.pdf'));
           <div class="spec-row">
             <span class="spec-key">Contact</span>
             <span class="spec-val">
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <EmailAddress address={SITE.email} />
             </span>
           </div>
         </aside>
