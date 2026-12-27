@@ -95,13 +95,36 @@ const navItems = [
           <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="/projects">Projects</a>
           <a href="/blog">Write-ups</a>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <span class="footer-email">
+            <span id="footer-address">{SITE.email}</span>
+            <button type="button" id="copy-email" aria-label="Copy email address" hidden>Copy</button>
+            <span role="status"></span>
+          </span>
         </div>
       </div>
     </footer>
 
     <script is:inline>
       (() => {
+        const address = document.getElementById('footer-address');
+        const copyEmail = document.getElementById('copy-email');
+        const status = copyEmail.nextElementSibling;
+        if (navigator.clipboard?.writeText) {
+          copyEmail.hidden = false;
+          let reset;
+          copyEmail.addEventListener('click', async () => {
+            clearTimeout(reset);
+            try {
+              await navigator.clipboard.writeText(address.textContent);
+              status.textContent = 'Copied';
+            } catch {
+              window.getSelection()?.selectAllChildren(address);
+              status.textContent = 'Copy manually';
+            }
+            reset = setTimeout(() => { status.textContent = ''; }, 3000);
+          });
+        }
+
         // Mobile navigation toggle
         const toggle = document.querySelector('[data-nav-toggle]');
         const nav = document.getElementById('site-nav');
