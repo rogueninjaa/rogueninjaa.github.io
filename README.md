@@ -5,7 +5,7 @@ Static personal portfolio and technical write-up site for **Mohamed Aziz El Hamd
 ## Stack
 
 - **Framework:** Astro 6 (static output, zero UI frameworks)
-- **Styling:** Plain CSS (`src/styles/global.css`) following the Technical Datasheet / Industrial Minimalism palette (`#0E1012` / `#14171A` / `#262B31` / `#FFB000`)
+- **Styling:** Plain CSS (`src/styles/global.css`) following the Technical Datasheet / Industrial Minimalism palette (`#0E1012` / `#14171A` / `#262B31` / `#B794FF`)
 - **Typography:** `JetBrains Mono` (headings, metadata, code) and `IBM Plex Sans` (long-form prose)
 - **Content:** Astro Content Collections (`src/content/blog/`) with Markdown and built-in Shiki syntax highlighting
 - **Client-side JS:** Minimal inline vanilla JS for mobile navigation, blog category filtering, and code-block copy buttons

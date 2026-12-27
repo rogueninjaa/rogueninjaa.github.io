@@ -16,7 +16,7 @@
   - Borders / Grid lines: `1px solid #262B31`
   - Primary text: `#E6E8EB`
   - Muted text: `#9BA3AD`
-  - Single accent color: `#FFB000` (oscilloscope amber) for active states, links, and status indicators.
+  - Single accent color: `#B794FF` (purple) for active states, links, and status indicators.
 - **Geometry:** Sharp corners (`0px` to `2px` border-radius max). Use visible `1px` borders, subtle grid/table dividers, and monospace metadata tags.
 - **Typography:**
   - Headings, nav, dates, tags, and code: `JetBrains Mono` or `IBM Plex Mono`

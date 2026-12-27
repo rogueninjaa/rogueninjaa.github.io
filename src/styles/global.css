@@ -1,7 +1,7 @@
 /* ==========================================================================
    Technical Datasheet / Industrial Minimalism
    Palette: matte charcoal (#0E1012), surface (#14171A), hairline (#262B31),
-            primary text (#E6E8EB), muted (#9BA3AD), oscilloscope amber (#FFB000)
+            primary text (#E6E8EB), muted (#9BA3AD), purple (#B794FF)
    ========================================================================== */
 
 :root {
@@ -12,9 +12,9 @@
   --border-strong: #343B44;
   --text: #E6E8EB;
   --muted: #9BA3AD;
-  --accent: #FFB000;
-  --accent-tint: rgba(255, 176, 0, 0.08);
-  --accent-border: rgba(255, 176, 0, 0.45);
+  --accent: #B794FF;
+  --accent-tint: rgba(183, 148, 255, 0.08);
+  --accent-border: rgba(183, 148, 255, 0.45);
 
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -300,6 +300,7 @@ main {
 }
 
 .footer-links a {
+  overflow-wrap: anywhere;
   color: var(--muted);
   border-bottom: 1px solid transparent;
 }
